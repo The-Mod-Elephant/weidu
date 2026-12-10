@@ -667,6 +667,7 @@ let rec process_patch2_real process_action tp our_lang patch_filename game buff 
                 (printexc_to_string e) ;);
             Unix.closedir dh ;
           with _ -> ()) where ;
+        let find_list = List.stable_sort String.compare (List.rev !find_list) in
         let the_buff = ref buff in
         List.iter (fun file ->
           let directory = Case_ins.filename_dirname file in
@@ -680,7 +681,7 @@ let rec process_patch2_real process_action tp our_lang patch_filename game buff 
           Var.set_int "BASH_FOR_SIZE" (file_size file);
           the_buff := List.fold_left (fun acc elt ->
             process_patch2 patch_filename game acc elt) !the_buff pl)
-          (List.rev !find_list) ;
+          find_list ;
         !the_buff
 
     | TP_PatchClearArray(arr) ->
