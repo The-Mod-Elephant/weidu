@@ -56,6 +56,13 @@ DEFINE_PATCH_FUNCTION test_read_2da_entries_now BEGIN
     INT_VAR row = 2 col = 4 rcols = 5 STR_VAR expected = "C4"
   END
   LPF test_read_2da_entries_now#fun_ret END
+  READ_2DA_ENTRIES_NOW empty_table 6
+  PATCH_IF empty_table != 0 BEGIN
+    PATCH_FAIL ~test_read_2da _NOW read %empty_table% rows when 0 were expected~
+  END
+  PATCH_IF empty_table_total_columns != 0 BEGIN
+    PATCH_FAIL ~test_read_2da _NOW read %empty_table_total_columns% total columns when 0 were expected~
+  END
   LPF test_read_2da_entries_now#oob END
 END
 

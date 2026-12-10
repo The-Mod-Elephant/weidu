@@ -1,3 +1,7 @@
+Version 251:
+  * READ_2DA_ENTRIES_NOW sets variables for the maximum and per-row
+    column counts.
+
 Version 250:
   * CI for weidu, minor build fixes
   * Help now print modder options and their settings
