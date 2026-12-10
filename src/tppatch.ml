@@ -889,6 +889,7 @@ let rec process_patch2_real process_action tp our_lang patch_filename game buff 
         let str = Var.get_string str in
         let i = ref 0 in
         let j = ref 0 in (* line and column counters *)
+        let total_columns = ref 0 in
         List.iter (fun this_line ->
           let this_line = Str.split many_whitespace_regexp this_line in
           let columns = List.length this_line in
