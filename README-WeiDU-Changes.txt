@@ -1,3 +1,7 @@
+Version 251:
+  * *_BASH_FOR processes matching files in case-insensitive ASCIIbetical
+    order by full file path.
+
 Version 250:
   * CI for weidu, minor build fixes
   * Help now print modder options and their settings
